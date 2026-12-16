@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.gitignore
+*.7z
+*.docx
+*.pdf
+.dockerignore
+npm-debug.log*
+.DS_Store

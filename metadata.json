@@ -1,0 +1,6 @@
+{
+  "name": "MWS Compute — Бронирование ИИ-мощностей",
+  "description": "Платформа динамического бронирования и управления GPU-кластерами для задач машинного обучения в экосистеме МТС.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
