@@ -37,8 +37,8 @@ git push -u origin main
 
 ### 2. Подключить репозиторий к Dockhost
 
-Панель [my.dockhost.ru](https://my.dockhost.ru) → проект → **Репозитории Git** →
-**Добавить**:
+Панель [my.dockhost.ru](https://my.dockhost.ru) → проект **mws-compute** →
+**Репозитории Git** → **Добавить**:
 
 - URL: `https://github.com/<логин>/mws-compute.git`
 - Ветка: `main`
@@ -90,17 +90,17 @@ dockhost config login -u <email> -p <пароль>
 Дальше:
 
 ```powershell
-# 1. Подключить репозиторий — платформа соберёт образ сама
-dockhost repository create --name mws-compute `
+# 1. Подключить репозиторий в проекте mws-compute — платформа соберёт образ сама
+dockhost repository create --name mws-compute --project mws-compute `
   --url https://github.com/<логин>/mws-compute.git --branch main
 
 # 2. Посмотреть, как назвался контейнер (имя нужно для сети)
-dockhost container list
+dockhost container list --project mws-compute
 ```
 
-Когда сборка прошла, в `dockhost.yaml` впишите реальное имя проекта (панель →
-проект; по умолчанию `my-project`) и имя контейнера в трёх местах (`domains`, `routes`),
-после чего:
+Проект в `dockhost.yaml` уже указан — `mws-compute`. Осталось сверить имя контейнера:
+если в `container list` оно отличается от `mws-compute`, замените его во всех четырёх
+местах файла (ключ домена, ключ маршрута, `domain:` и `service:`). После этого:
 
 ```powershell
 # 3. Домен + маршрут из dockhost.yaml

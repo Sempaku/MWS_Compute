@@ -2,7 +2,7 @@ version: 1
 
 # Имя проекта на платформе Dockhost. Должно совпадать с реальным проектом
 # в панели my.dockhost.ru, иначе compose apply не найдёт проект.
-project: my-project
+project: mws-compute
 
 # Часовой пояс контейнеров проекта
 timezone: Europe/Moscow
@@ -14,9 +14,9 @@ timezone: Europe/Moscow
 #
 # ВАЖНО: значения service/domain должны совпадать с именем контейнера.
 # Имя контейнера после сборки репозитория смотрите командой
-#   dockhost container list
+#   dockhost container list --project mws-compute
 # или в панели в разделе «Контейнеры». Если контейнер называется иначе —
-# замените mws-compute ниже (в трёх местах) на фактическое имя.
+# замените mws-compute ниже (в четырёх местах) на фактическое имя.
 network:
     domains:
         mws-compute: ~   # ~ = сгенерировать динамический домен *.dockhost.ru
